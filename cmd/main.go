@@ -14,7 +14,7 @@ func main() {
 	flag.Parse()
 
 	if add != nil && *add {
-		task, err := storage.Save("tesk test")
+		task, err := storage.Save("1 tesk test")
 		if err != nil {
 			fmt.Println(err.Error())
 			return
@@ -25,7 +25,13 @@ func main() {
 	}
 
 	if upd != nil && *upd > 0 {
-		fmt.Println("Вы обновили таску")
+		task, err := storage.GetById(*upd)
+		if err != nil {
+			fmt.Println(err.Error())
+			return
+		}
+
+		fmt.Println(task)
 		return
 	}
 
